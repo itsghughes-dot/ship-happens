@@ -1,0 +1,12 @@
+{
+  "name": "ship-happens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ship Happens — The Everything App. Static deploy.",
+  "scripts": {
+    "start": "npx -y serve -l tcp://0.0.0.0:${PORT:-3000} ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

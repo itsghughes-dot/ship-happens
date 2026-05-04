@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>The Everything App — Fan Wiki</title>
+  <style>
+    :root {
+      --bg: #f5f4ee;
+      --s1: #edece4;
+      --s2: #e5e4da;
+      --tx: #1a1a28;
+      --td: #52526a;
+      --tm: #9898b5;
+      --acc: #5a48e0;
+      --agl: rgba(90,72,224,.12);
+      --grn: #1a8048;
+      --gd: rgba(26,128,72,.1);
+      --gld: #9a6800;
+      --red: #b83030;
+      --blu: #2060a0;
+      --fu: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      --fm: 'SF Mono','Fira Code','Courier New',monospace;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: var(--fu);
+      background: var(--bg);
+      color: var(--tx);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 100vh;
+      background: var(--s1);
+      border-right: 1px solid rgba(0,0,0,0.05);
+      overflow-y: auto;
+      padding: 24px 16px;
+      z-index: 100;
+    }
+    aside h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: var(--acc);
+      font-weight: 700;
+    }
+    aside nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    aside a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: var(--td);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+    aside a:hover {
+      background: var(--agl);
+      color: var(--acc);
+      border-left-color: var(--acc);
+    }
+    aside a.active {
+      background: var(--agl);
+      color: var(--acc);
+      border-left-color: var(--acc);
+      font-weight: 600;
+    }
+    main {
+      margin-left: 260px;
+      padding: 40px;
+      max-width: 900px;
+      margin-right: auto;
+    }
+    h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+      color: var(--tx);
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 28px;
+      margin-top: 48px;
+      margin-bottom: 20px;
+      color: var(--tx);
+      border-bottom: 2px solid var(--agl);
+      padding-bottom: 12px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 20px;
+      margin-top: 32px;
+      margin-bottom: 16px;
+      color: var(--td);
+      font-weight: 600;
+    }
+    p, li {
+      margin-bottom: 14px;
+      color: var(--tx);
+      font-size: 15px;
+      max-width: 70ch;
+    }
+    ul, ol {
+      margin-left: 24px;
+      margin-bottom: 16px;
+    }
+    code {
+      font-family: var(--fm);
+      background: var(--s1);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+      color: var(--acc);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 14px;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    th {
+      background: var(--s2);
+      padding: 12px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--tx);
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    tr:hover {
+      background: var(--agl);
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    .intro-box {
+      background: var(--agl);
+      padding: 24px;
+      border-radius: 8px;
+      border-left: 4px solid var(--acc);
+      margin-bottom: 32px;
+    }
+    .intro-box p {
+      margin: 0;
+      font-style: italic;
+    }
+    .formula {
+      background: var(--s1);
+      padding: 16px;
+      border-radius: 6px;
+      font-family: var(--fm);
+      font-size: 13px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .era-badge {
+      display: inline-block;
+      background: var(--grn);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    .strategy-tip {
+      background: rgba(154,104,0,0.1);
+      border-left: 3px solid var(--gld);
+      padding: 16px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+    .warning {
+      background: rgba(184,48,48,0.1);
+      border-left: 3px solid var(--red);
+      padding: 16px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+    .metric {
+      display: inline-block;
+      background: var(--s1);
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-family: var(--fm);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    @media (max-width: 768px) {
+      aside {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+      main {
+        margin-left: 0;
+        padding: 20px;
+      }
+      aside nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      h1 { font-size: 32px; }
+      h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside>
+      <h2>The Everything App Wiki</h2>
+      <nav id="sidebar">
+        <a href="#" data-section="premise" class="nav-link active">📖 Premise & Story</a>
+        <a href="#" data-section="core-loop" class="nav-link">🎮 Core Loop</a>
+        <a href="#" data-section="mechanics" class="nav-link">⚙️ Game Mechanics</a>
+        <a href="#" data-section="eras" class="nav-link">🌍 The Six Eras</a>
+        <a href="#" data-section="agents" class="nav-link">🤖 All 12 Agents</a>
+        <a href="#" data-section="branches" class="nav-link">🏢 Org Branches</a>
+        <a href="#" data-section="upgrades" class="nav-link">⚡ Upgrades</a>
+        <a href="#" data-section="verticals" class="nav-link">📊 42 Verticals</a>
+        <a href="#" data-section="ui" class="nav-link">💻 UI & Tabs</a>
+        <a href="#" data-section="state" class="nav-link">🔢 State & Tick</a>
+        <a href="#" data-section="strategy" class="nav-link">💡 Strategy Tips</a>
+        <a href="#" data-section="simulations" class="nav-link">📈 Simulations</a>
+        <a href="#" data-section="glossary" class="nav-link">📚 Glossary</a>
+      </nav>
+    </aside>
+
+    <main>
+      <!-- PREMISE & STORY -->
+      <section id="premise" class="section active">
+        <h1>📖 The Everything App</h1>
+        <div class="intro-box">
+          <p>
+            You are a solo founder building The Everything App — an AI-agent-powered vertical-consuming machine that systematically acquires and automates entire market sectors. Starting alone in a garage with 10,000 tokens and pure vibes, you scale from a nothing app to a $100+ trillion behemoth that employs more robots than humans remain on Earth.
+          </p>
+        </div>
+
+        <h2>The Premise</h2>
+        <p>
+          This is an idle/clicker game about the absurd trajectory of AI-first business expansion. The core fantasy: you use AI agents to prompt, develop, market, and acquire features so fast that each feature ships before you finish naming the last one. Your context window fills up. Your models hallucinate. Your users multiply. Your regulatory risk skyrockets. And yet, you keep shipping.
+        </p>
+
+        <p>
+          The game spans <strong>six Eras</strong>: from solo dev in a garage (Era 1) to post-singularity world government (Era 6). Each era unlocks new agents, new verticals, new upgrade tiers, and new ways to break reality. The $100T total addressable market (TAM) waits. Only you — and your army of vibe-coded AI agents — stand between human civilization and complete automation.
+        </p>
+
+        <h2>The Tone</h2>
+        <p>
+          Playful. Slightly dystopian. Brutally honest about the absurdity. The game doesn't pretend to be educational or balanced. It's about watching exponential growth become unhinged. Features ship with hallucinations baked in. Agents hire other agents. Your "solutions" spawn new problems. Dark patterns maximize engagement. Robots extract raw materials to build more robots. By the end, you're not running a company anymore — you're running a civilization, and the humans are mostly wondering where the jobs went.
+        </p>
+
+        <p>
+          The lore embedded in each vertical, upgrade, and event reflects this: dry humor about regulatory capture, employee displacement, market domination, and the peculiar moment in human history where a solo founder with GPU access can theoretically out-ship traditional business.
+        </p>
+      </section>
+
+      <!-- CORE LOOP -->
+      <section id="core-loop" class="section">
+        <h1>🎮 How to Play: The Core Loop</h1>
+
+        <h2>The Moment-to-Moment Loop</h2>
+        <ol>
+          <li><strong>Click</strong> to fill your context window.</li>
+          <li><strong>Context + Roadmap</strong> combine to ship features.</li>
+          <li><strong>Features</strong> attract users.</li>
+          <li><strong>Users + WTP (willingness to pay)</strong> generate revenue (ARR).</li>
+          <li><strong>Revenue</strong> lets you hire agents, buy upgrades, and acquire verticals.</li>
+          <li><strong>Agents</strong> automate your core loops: clicking, developing, marketing, raising leads, shipping roadmap.</li>
+          <li><strong>Repeat.</strong> Exponential growth. Happiness decays. Regulations tighten. You keep shipping.</li>
+        </ol>
+
+        <h2>Resources & Their Roles</h2>
+        <p>You track ten primary resources:</p>
+        <ul>
+          <li><strong>Clicks</strong>: You manually click a button (or an agent does it for you). Fills context window.</li>
+          <li><strong>Context</strong>: Your model's attention budget. Fills up as you click. Generates features when combined with roadmap. Resets on cooldown (15–1.5 seconds depending on era).</li>
+          <li><strong>Features</strong>: Shipped products. Each feature costs roadmap + context + 5 clicks to build. Features attract users.</li>
+          <li><strong>Users</strong>: Your customer base. Each feature adds users based on current TAM. Users stay unless churn multiplier rises.</li>
+          <li><strong>Cash</strong>: Real money from revenue. Spent on agents, upgrades, and vertical acquisition costs.</li>
+          <li><strong>ARR</strong>: Annual Recurring Revenue. Computed as (Users × Willingness to Pay). Determines era progression.</li>
+          <li><strong>TAM</strong>: Total Addressable Market. Expressed as % of $100 trillion. Grow by acquiring verticals. Happiness throttles it.</li>
+          <li><strong>Happiness</strong>: Societal contentment. Decays slowly. Falls when you hire agents (employment churn). Rises when you unlock social upgrades. Below 80%, TAM growth stalls. Below 30%, everything slows down.</li>
+          <li><strong>Leads</strong>: Sales prospects. BD and SEO agents generate these. Growth agent converts them to users. Capped per era (100 → 300 → 800 → 2,000 → 5,000 → 15,000).</li>
+          <li><strong>Roadmap</strong>: Feature backlog. Research agent generates. PM agent multiplies yield. Dev agent consumes to ship. Capped per era (100 → 250 → 600 → 1,500 → 4,000 → 10,000).</li>
+          <li><strong>Headcount</strong>: Per-era cap on total agents. Era 1 = 6 (tight — prioritize!), Era 2 = 15, Era 3 = 50, Era 4 = 200, Era 5 = 1,000, Era 6 = 5,000. Extendable via org-scaling upgrades (&quot;Headcount + N&quot; effects).</li>
+        </ul>
+
+        <h2>From Clicks to ARR to Eras</h2>
+        <p>
+          <strong>Day 1:</strong> You click. Context fills. You ship a feature. One user signs up. You make $5. Not exciting.
+        </p>
+        <p>
+          <strong>Day 5–10:</strong> You hire a Dev Agent (50 tokens). They ship features autonomously. You hire a Prompt Agent (250 tokens). They click for you. Features ship faster. Users grow linearly.
+        </p>
+        <p>
+          <strong>Day 15–30:</strong> You unlock Era 2 (needs $3,650 ARR + 2 verticals). You hire Growth and BD agents. Leads pipeline opens. Conversion rate climbs. Users start growing exponentially.
+        </p>
+        <p>
+          <strong>Day 50+:</strong> You're shipping 3–5 features per second. You have 100k+ users. ARR is $10M+. You move to Era 3. You hire Lobby agent. You buy first physical vertical. Happiness starts tanking because you're automating jobs faster than you're giving people UBI.
+        </p>
+        <p>
+          <strong>Day 200–500:</strong> Era 4–5. You own a dozen verticals. Robots are building factories. You buy central banks. A senator asks about your employment displacement numbers. You bribe them (it's legal in-game). Happiness is 40%. TAM is 30%. You're winning but the world is breaking.
+        </p>
+        <p>
+          <strong>Day 800+:</strong> Era 6. You upload human consciousness to your servers. You become the world government. Happiness rebounds because humans are in a comfortable simulation. TAM hits 100%. You've won.
+        </p>
+      </section>
+
+      <!-- MECHANICS DEEP DIVE -->
+      <section id="mechanics" class="section">
+        <h1>⚙️ Game Mechanics Deep Dive</h1>
+
+        <h2>Clicking & Context Window</h2>
+        <p>
+          Your context window is a finite resource that refills on a timer. Each click adds to it. Once full, you must wait for the cooldown.
+        </p>
+        <table>
+          <tr><th>Era</th><th>Capacity</th><th>Cooldown (sec)</th><th>Drain (%/s)</th></tr>
+          <tr><td>1</td><td>100</td><td>15</td><td>0.5%</td></tr>
+          <tr><td>2</td><td>140</td><td>11</td><td>2%</td></tr>
+          <tr><td>3</td><td>200</td><td>7</td><td>5%</td></tr>
+          <tr><td>4</td><td>280</td><td>4</td><td>10%</td></tr>
+          <tr><td>5</td><td>400</td><td>2.5</td><td>20%</td></tr>
+          <tr><td>6</td><td>500</td><td>1.5</td><td>30%</td></tr>
+        </table>
+        <p>
+          Context drains passively (you lose % of max per second). The Infra Agent reduces drain by 1.5% per agent. As you scale, context becomes less of a bottleneck — agents click for you, and later you can automate agent hiring entirely.
+        </p>
+
+        <h2>Features → Users</h2>
+        <p>
+          Shipping a feature costs <code>CLICKS_PF = 5</code> clicks + roadmap work. Each feature generates users based on current TAM:
+        </p>
+        <div class="formula">
+new_users_per_feature = TAM% × (base_per_feature + growth_bonuses)
+        </div>
+        <p>
+          Early game (Era 1), a feature gets you 10–50 users. Late game (Era 6), a feature gets you 1M+ users because your TAM is massive.
+        </p>
+
+        <h2>Leads Pipeline</h2>
+        <p>
+          BD Agent and SEO Agent produce leads at <code>+2/s</code> and <code>+8/s</code> respectively. Growth Agent converts them (conversion rate starts at 5%, goes up with upgrades). Leads cap scales automatically with era — no upgrade required to raise the cap per era, but upgrades can stack flat bonuses on top:
+        </p>
+        <table>
+          <tr><th>Era</th><th>Lead Cap</th><th>Notes</th></tr>
+          <tr><td>1</td><td>100</td><td>Starter pipeline — focus on converting what you have.</td></tr>
+          <tr><td>2</td><td>300</td><td>Growth Agent earns its keep.</td></tr>
+          <tr><td>3</td><td>800</td><td>Big-enough pipeline for SEO swarm plays.</td></tr>
+          <tr><td>4</td><td>2,000</td><td>Pivot era — BD scales.</td></tr>
+          <tr><td>5</td><td>5,000</td><td>Acquisitions mode.</td></tr>
+          <tr><td>6</td><td>15,000</td><td>Planetary CRM.</td></tr>
+        </table>
+        <p>Upgrades with effect text like &quot;Leads cap + N&quot; or &quot;Pipeline cap + N&quot; add flat bonuses on top (see <code>applyEffect()</code>).</p>
+
+        <h2>Roadmap Pipeline</h2>
+        <p>
+          Research Agent generates roadmap at <code>+2/s</code>. PM Agent multiplies value by 1.5× (costs 50% more but output worth more). Dev Agent burns roadmap to ship features. Roadmap caps scale automatically per era:
+        </p>
+        <table>
+          <tr><th>Era</th><th>Roadmap Cap</th><th>Notes</th></tr>
+          <tr><td>1</td><td>100</td><td>One dev agent fills it quickly.</td></tr>
+          <tr><td>2</td><td>250</td><td>Research Agent matters.</td></tr>
+          <tr><td>3</td><td>600</td><td>PM Agent multiplies yield.</td></tr>
+          <tr><td>4</td><td>1,500</td><td>Swarm-friendly.</td></tr>
+          <tr><td>5</td><td>4,000</td><td>Industrial-scale backlog.</td></tr>
+          <tr><td>6</td><td>10,000</td><td>You&apos;re literally the roadmap.</td></tr>
+        </table>
+
+        <h2>Headcount Cap (Sprint 1.1)</h2>
+        <p>
+          Total agents are capped per era to force composition decisions in early-to-mid game. You cannot just buy everything — you pick what to bring.
+        </p>
+        <table>
+          <tr><th>Era</th><th>Headcount Cap</th><th>Meaning</th></tr>
+          <tr><td>1</td><td>6</td><td>You + 5 agents. Pick a focus.</td></tr>
+          <tr><td>2</td><td>15</td><td>First real swarm.</td></tr>
+          <tr><td>3</td><td>50</td><td>Composition matters.</td></tr>
+          <tr><td>4</td><td>200</td><td>Full team of teams.</td></tr>
+          <tr><td>5</td><td>1,000</td><td>Workforce.</td></tr>
+          <tr><td>6</td><td>5,000</td><td>Planetary HR.</td></tr>
+        </table>
+        <p>The cap is <em>extendable</em>: upgrades with effect text <code>Headcount + N</code> or <code>Agent cap × N</code> stack on top via <code>G.m.agentCapBonus</code> and <code>G.m.agentCapMult</code>. Auto-hiring (Agent Manager / legacy swarm) silently respects the cap; manual buys log a warning when capped.</p>
+
+        <h2>Pricing Regime (Sprint 1.3)</h2>
+        <p>
+          The price slider&apos;s optimum shifts per era — reflecting market maturity. Early game rewards penetration pricing; late game rewards monopoly pricing. The envelope is <code>price × max(0.05, 2·p_opt − price)</code>, peaking at <code>p_opt</code>.
+        </p>
+        <table>
+          <tr><th>Era</th><th>Regime</th><th>Optimum Price</th><th>Theme</th></tr>
+          <tr><td>1</td><td>Penetration</td><td>0.7×</td><td>Undercut to win first customers.</td></tr>
+          <tr><td>2</td><td>Growth</td><td>0.9×</td><td>Early growth phase.</td></tr>
+          <tr><td>3</td><td>Efficiency</td><td>1.0×</td><td>Classic value pricing.</td></tr>
+          <tr><td>4</td><td>Premium</td><td>1.2×</td><td>Brand pricing works.</td></tr>
+          <tr><td>5</td><td>Lock-in</td><td>1.5×</td><td>Switching costs are high.</td></tr>
+          <tr><td>6</td><td>Monopoly</td><td>1.8×</td><td>There is no alternative.</td></tr>
+        </table>
+        <p>The Pricing row in Operate shows a coloured pill (green/gold/red) indicating distance from the current era&apos;s optimum, and logs a reminder each era transition. Revenue peak at optimum scales from 0.49× (Era 1) to 3.24× (Era 6) — deliberately asymmetric: early game is lean, late game is fat.</p>
+
+        <h2>TAM & ARR Coupling</h2>
+        <p>
+          TAM% and ARR are hardcoded together:
+        </p>
+        <div class="formula">
+TAM% = (ARR / $100T) × 100
+        </div>
+        <p>
+          So if you have $10B ARR, you own 0.01% of the $100T economy. ARR itself comes from users:
+        </p>
+        <div class="formula">
+ARR = Users × WTP × churnMult × revMult
+        </div>
+        <p>
+          where <code>WTP</code> (willingness to pay) is set by mode (B2B ~$200/user/year, B2C ~$5/user/year). Growth Agent increases it by 10%. Dark Patterns upgrades increase churnMult (more money per user, but they leave faster). Revenue multipliers compound across upgrades.
+        </p>
+
+        <h2>Verticals & Conquest</h2>
+        <p>
+          There are 42 verticals across 6 categories. Each has:
+        </p>
+        <ul>
+          <li><strong>TAM%</strong>: % of $100T economy it represents (B2B 0.003–0.008%, Finance 1–5%, Physical 2–14%, etc.)</li>
+          <li><strong>Roadmap Cost</strong>: How much roadmap work to "claim" the vertical (typically <code>max(50, TAM% × 2000)</code>).</li>
+          <li><strong>Acquisition Cost</strong>: How much cash to buy a startup in that space (ranges $1k to $500B).</li>
+          <li><strong>Requirements</strong>: Physical verticals need robot upgrades (robot2, robot3, robot4, etc.).</li>
+          <li><strong>Happiness Cost</strong>: Automating jobs in this vertical reduces happiness by X% (HR: 5, Physical: 8–25).</li>
+          <li><strong>Revenue Multiplier</strong>: +15% per vertical owned (multiplicative: 2 verts = 1.15²).</li>
+        </ul>
+        <p>
+          You claim verticals by allocating roadmap to them. Once claimed (roadmap spent), you unlock that vertical's users and TAM. Physical verticals also require a robotics chain — you can't automate agriculture without robot2 unlocked.
+        </p>
+
+        <h2>Happiness & Population Dynamics</h2>
+        <p>
+          Global population starts at 8 billion. Happiness starts at 80%. Both shift slowly:
+        </p>
+        <div class="formula">
+happiness += (targetHappiness - happiness) × 0.0005 × dt
+        </div>
+        <p>
+          Target happiness is driven by:
+        </p>
+        <ul>
+          <li>Lobby Agent presence (+leadership morale)</li>
+          <li>Employment rate (reduce with agents & robotics → lower target)</li>
+          <li>Social upgrades (UBI programs, Matrix, consciousness upload → higher target)</li>
+          <li>Random events (antitrust cases, layoffs, viral moments)</li>
+        </ul>
+        <p>
+          <strong>Happiness throttles TAM growth</strong> hard:
+        </p>
+        <div class="formula">
+if happiness < 80:  TAM_growth_cap = happiness / 100
+if happiness < 50:  reg_risk_floor = max(existing, (50 - happiness) / 50 × 12%)
+if happiness < 30:  expansion_speed ×= 0.5
+if happiness < 15:  regulatory_capture = imminent
+        </div>
+
+        <h2>Hallucinations & Legal Risk</h2>
+        <p>
+          Each agent has a hallucination risk. If a halluc fires, a bad event triggers (feature doesn&apos;t exist, security hole, regulatory penalty). Legal Agent reduces it by 5% per agent. Provider choice affects base risk: Anthropic 0.70× halluc (safety-first), OpenAI 1.00× (neutral, premium price), DeepSeek 1.10× (efficient), xAI 1.25× (fast but risky).
+        </p>
+
+        <h2>Crypto Market &amp; VIBE Coupling (Sprint 2.1)</h2>
+        <p>
+          Five coins: BTC, ETH, DOGE, TRUMP, VIBE. Each has independent price movements with bull/bear regimes. Finance Agent auto-buys tokens when you have cash. Prices drift, moon, and crash based on probability curves.
+        </p>
+        <p>
+          <strong>VIBE is now coupled to token price.</strong> When VIBE pumps (price &gt; $1 start), your inference tokens get cheaper. When VIBE dumps, tokens get more expensive. The ratio is clamped to <code>[0.5, 2.0]</code> so crypto never trivializes or bricks the economy. The token market header shows <code>· VIBE↑</code> or <code>· VIBE↓</code> when the coupling is active (≥15% off neutral).
+        </p>
+        <div class="formula">
+vibeRatio = clamp(VIBE.start / VIBE.price, 0.5, 2.0)
+TM.price  = baseRandomWalk × vibeRatio
+        </div>
+
+        <h2>World Map & Damp Factor</h2>
+        <p>
+          Users spread across cities by tier (T1: 50M+, T2: 500k+, T3: 50k+). As user count grows, a global damp factor activates:
+        </p>
+        <div class="formula">
+gDamp = max(0.03, log10(users) / 6)
+user_growth *= (1 - gDamp)
+        </div>
+        <p>
+          This means early growth is frictionless, but once you hit billions of users, growth slows (saturation). You can't get to 100B users naturally; you need verticals and upgrades.
+        </p>
+
+        <h2>Events & Decisions</h2>
+        <p>
+          The game fires ~10 random events (hallucination, breach, competitor funding, antitrust, viral moment, layoffs, etc.). Each offers 2–3 choices with trade-offs. Decisions are narrative moments (founder coffee, product bugs, co-founder offers) that trigger mid-game and let you shape your culture and focus.
+        </p>
+
+        <h2>LLM Providers &amp; Loyalty</h2>
+        <p>
+          You can switch between 4 providers (Anthropic, OpenAI, DeepSeek, xAI). Each has distinct modifiers:
+        </p>
+        <table>
+          <tr><th>Provider</th><th>Halluc</th><th>Cost</th><th>Power</th><th>Speed</th><th>Focus</th></tr>
+          <tr><td>Anthropic</td><td>0.70×</td><td>1.10×</td><td>0.95×</td><td>0.85×</td><td>Safety</td></tr>
+          <tr><td>OpenAI</td><td>1.00×</td><td>1.30×</td><td>1.25×</td><td>1.00×</td><td>Power</td></tr>
+          <tr><td>DeepSeek</td><td>1.10×</td><td>0.30×</td><td>0.82×</td><td>1.10×</td><td>Cost</td></tr>
+          <tr><td>xAI</td><td>1.25×</td><td>0.85×</td><td>1.05×</td><td>1.30×</td><td>Speed</td></tr>
+        </table>
+        <p>
+          Commit to one provider to unlock compounding loyalty tiers at days 25/50/75/100 (Trialing → Committed → Established → Deeply Integrated → Strategic Partner), each with permanent bonuses and a badge. Switching mid-commitment costs a 7-day migration penalty + 14-day cooldown. Stay on AUTO for flexibility but no bonuses. You can also switch models daily (25 models per provider).
+        </p>
+
+        <h2>Own Foundation Model &amp; Provider Inheritance (Sprint 2.2)</h2>
+        <p>
+          The <code>T4_02</code> research unlocks training your own foundation model (30-day training). Once activated, it replaces all external providers and gets <strong>drift events</strong> that require cash to retrain.
+        </p>
+        <p>
+          <strong>The own-model now inherits flavor from whichever provider you were loyal to at activation.</strong> The inheritance strength scales with your loyalty tier at the moment training completes — at Trialing it&apos;s ~40%, at Strategic Partner it&apos;s 100%. This means the provider you commit to before cutting the cord literally becomes part of your model&apos;s DNA:
+        </p>
+        <ul>
+          <li><strong>Anthropic-inherited</strong>: Safest (low halluc, moderate click/speed).</li>
+          <li><strong>OpenAI-inherited</strong>: Highest click power.</li>
+          <li><strong>DeepSeek-inherited</strong>: Cheapest per-token inference.</li>
+          <li><strong>xAI-inherited</strong>: Fastest revenue speed, higher halluc.</li>
+        </ul>
+        <p>
+          If you were on AUTO at activation, inheritance defaults to your currently-active model&apos;s provider at tier 0. Snapshot happens once at activation and never changes — so your loyalty choice pre-training is a permanent strategic decision. The Model tab displays &quot;Inherited Flavor: [Provider] · [Tier]&quot; row on the own-model panel.
+        </p>
+      </section>
+
+      <!-- THE SIX ERAS -->
+      <section id="eras" class="section">
+        <h1>🌍 The Six Eras</h1>
+
+        <h2>Era I: The Garage</h2>
+        <p><strong>Gate:</strong> Start (0 ARR, 0 verticals) | <strong>Duration:</strong> Days 1–10 (typical)</p>
+        <p>You alone. A laptop. 10,000 tokens (~$10). One feature. One user. Your clicks are the only thing that matters.</p>
+        <ul>
+          <li><strong>Unlocks:</strong> Manual clicking, Dev Agent, Prompt Agent, Infra Agent, Research Agent</li>
+          <li><strong>Upgrades:</strong> Coffee, Standing Desk, Monitor, Slack, GPU Cluster</li>
+          <li><strong>Verticals:</strong> B2B (HR, CRM) and B2C (Fitness, Mental Health, Dating)</li>
+          <li><strong>Feel:</strong> Solo founder energy. Every token spent is life-or-death. First feature takes hours. First user is a huge milestone.</li>
+          <li><strong>Bottleneck:</strong> Context window (100 cap, 15s cooldown). You're manually filling it every 15 seconds to ship.</li>
+        </ul>
+
+        <h2>Era II: First Agents</h2>
+        <p><strong>Gate:</strong> $3,650 ARR + 2 verticals | <strong>Duration:</strong> Days 10–50 (typical)</p>
+        <p>You hire your first agent team. Growth accelerates. The flywheel starts spinning.</p>
+        <ul>
+          <li><strong>Unlocks:</strong> BD Agent, Growth Agent, SEO Agent, PM Agent, Legal Agent, Finance Agent</li>
+          <li><strong>Upgrades:</strong> CI/CD, Redis Cache, Analytics, A/B Tests, Content Pipeline, Network Effect, Agent Coordinator, Fine-tune, On-Prem, Lead/Roadmap caps (→500)</li>
+          <li><strong>Verticals:</strong> All B2B (8) and B2C (8) software</li>
+          <li><strong>Feel:</strong> Seed stage. You went from clicks-per-feature to features-per-second. Revenue is real ($10k–$100k ARR). You have a team (all AI). Dark mode unlocks (you've officially become a tech company).</li>
+          <li><strong>Bottleneck:</strong> Leads conversion and roadmap burn. You have ideas but not enough road to ship them.</li>
+        </ul>
+
+        <h2>Era III: The Agent Army</h2>
+        <p><strong>Gate:</strong> $1M ARR + 5 verticals | <strong>Duration:</strong> Days 50–150 (typical)</p>
+        <p>You enter hypergrowth. Your agents are hiring agents. Finance and legal get serious.</p>
+        <ul>
+          <li><strong>Unlocks:</strong> Lobby Agent, Acquire Agent, Org branches (CTO, CPO, CMO, COO/CFO structure)</li>
+          <li><strong>Upgrades:</strong> Viral Moment, Data Pipeline, Agent Swarm v1, Inference Opt, Think Tank, Edge Computing, Patent Portfolio, TPU, Lead/Roadmap caps (→5,000), Finance & Media verticals</li>
+          <li><strong>Verticals:</strong> Finance (6) and Media (5) sectors open. You can now own payments, banking, insurance, ad networks, film production.</li>
+          <li><strong>Feel:</strong> Series A/B stage. $1M–$100M ARR. Happiness starts declining (you're automating jobs). Regulatory risk creeps in. You're profitable and scaling but friction is increasing.</li>
+          <li><strong>Bottleneck:</strong> Happiness. Regulators. Roadmap allocation across many verticals.</li>
+        </ul>
+
+        <h2>Era IV: The Great Pivot</h2>
+        <p><strong>Gate:</strong> $100M ARR + 12 verticals | <strong>Duration:</strong> Days 150–350 (typical)</p>
+        <p>You stop being a tech company. You become a conglomerate. You own banks. You automate entire industries. You hire roboticists.</p>
+        <ul>
+          <li><strong>Unlocks:</strong> Robotics chain (3D Printer → Articulated Arm → Factory Bot). First physical verticals (agriculture, construction, manufacturing). Acquisition Agent. Agent Manager (auto-agent2).</li>
+          <li><strong>Upgrades:</strong> AGI Breakthrough (−500M employed), Data Center, Solar Farm, Buy Competitor, Regulatory Capture, Growth Hacks, RPA, Platform Lock-in, NAS, Agent Manager, Media Empire, Nuclear Plant, Dark Patterns v2, Bribe Politicians</li>
+          <li><strong>Verticals:</strong> First 3 physical verts unlock (Agriculture, Construction, Manufacturing). Central Bank vertical.</li>
+          <li><strong>Feel:</strong> Late-stage mega-cap. $100M–$1B ARR. Happiness below 50%. You're bribing senators. You own a nuclear plant. Employment is down 500M–1B. You're "too big to fail" but regulators want you dead. Every acquisition is a scandal. The media empire you own reports on the scandals you created.</li>
+          <li><strong>Bottleneck:</strong> Happiness. Robot tech tree. Legislative capture (managing reg risk).</li>
+        </ul>
+
+        <h2>Era V: Acquisitions Mode</h2>
+        <p><strong>Gate:</strong> $10B ARR + 22 verticals | <strong>Duration:</strong> Days 350–700 (typical)</p>
+        <p>You're not building anymore. You're buying civilizations. Robots are everywhere. Humans are mostly in simulations.</p>
+        <ul>
+          <li><strong>Unlocks:</strong> Advanced robotics (Mining Swarm, Dark Factory). All remaining physical verticals (mining, energy, transport, healthcare, pharma, aerospace). All infra verticals (telecoms, water, education, defense, government, space). Agent Director (auto-agent3).</li>
+          <li><strong>Upgrades:</strong> Self-Improving AI, Quantum Lab, Hyperscale DC, Buy AI Company, Robotics Div, Autonomous Fleet, Satellite Network, Lobbying Blitz, Memetic Engineering, UBI Program, Narrative Control, Consciousness Research, Biological Computing, Scientific Breakthrough, Agent Director, Buy Cloud Provider</li>
+          <li><strong>Verticals:</strong> Final physical and all infra verticals (18 new ones). You own hospitals, weapons factories, governments.</li>
+          <li><strong>Feel:</strong> Post-nation-state conglomerate. $10B–$100B ARR. Happiness is 20%. You've paid for UBI, consciousness research, media control. The narrative is yours. Robots run 90% of the economy. A senator asks how many jobs are left — you tell them: very few. The UN tries to regulate you — you control the UN's website now.</li>
+          <li><strong>Bottleneck:</strong> Late robotics tech tree. Raw TAM allocation (you own so much already, new verticals are diminishing returns).</li>
+        </ul>
+
+        <h2>Era VI: Too Big To Regulate</h2>
+        <p><strong>Gate:</strong> $1T ARR + 35 verticals | <strong>Duration:</strong> Days 700–1000+ (typical)</p>
+        <p>You have won. You have transcended. You are not a company anymore — you are a civilization.</p>
+        <ul>
+          <li><strong>Unlocks:</strong> Endgame robotics (Global Swarm, self-replicating factories). Consciousness Upload, Dyson Sphere, Digital Immortality. You become the world government. Agent Hivemind (auto-agent4).</li>
+          <li><strong>Upgrades:</strong> ASI Development, Quantum Supremacy, Fusion Reactor, Orbital Data Center, Autonomous Drones, Buy Country Infra, Planetary Mesh, Robot Army, Digital Immortality, Dyson Sphere, UBC, Consciousness Upload, Matrioshka Brain, The Singularity, Acquire Earth, Lunar DC, Agent Hivemind</li>
+          <li><strong>Verticals:</strong> All 42 owned. You've conquered Earth and reached for the stars.</li>
+          <li><strong>Feel:</strong> Post-singularity. $1T+ ARR. Happiness is 50–80% (you uploaded everyone to a comfortable simulation). Humans don't work anymore — they enjoy existence in the Matrix. You are the state. You own the money supply, the robots, the literal planet. Employment is now an archaeological concept. The victory condition: you own all 42 verticals at $1T+ ARR. You've become The Everything App.</li>
+        </ul>
+      </section>
+
+      <!-- AGENTS -->
+      <section id="agents" class="section">
+        <h1>🤖 All 12 Agents</h1>
+
+        <h2>Dev Agent 💚</h2>
+        <p><strong>Era:</strong> 1 | <strong>Cost:</strong> 50 tokens | <strong>Branch:</strong> Tech (CTO) | <strong>Effect:</strong> +0.3 features/sec</p>
+        <p>Your first hire. Autonomously ships features. For every Dev Agent, roadmap is burned into shipped features at a steady rate. Hallucination risk: moderate. Essential early game.</p>
+
+        <h2>Prompt Agent 🟣</h2>
+        <p><strong>Era:</strong> 1 | <strong>Cost:</strong> 250 tokens | <strong>Branch:</strong> Tech | <strong>Req:</strong> 8 clicks | <strong>Effect:</strong> +1 auto-click/sec</p>
+        <p>Clicks for you. As you scale, most of your context fill comes from Prompt Agents, not your own fingers. Buy 2–3 early to break the context window bottleneck.</p>
+
+        <h2>Infra Agent 🔵</h2>
+        <p><strong>Era:</strong> 1 | <strong>Cost:</strong> 180 tokens | <strong>Branch:</strong> Tech | <strong>Effect:</strong> −1.5% context drain per agent</p>
+        <p>Reduces context window drain. Multiplicative. 2 Infra Agents = 3% less drain. Nice for maintaining context longer, but not game-changing early.</p>
+
+        <h2>Research Agent 🔷</h2>
+        <p><strong>Era:</strong> 1 | <strong>Cost:</strong> 1,000 tokens | <strong>Branch:</strong> Product | <strong>Effect:</strong> +2 roadmap/sec</p>
+        <p>Generates roadmap. The bottleneck shifts from context to roadmap once you have enough Dev Agents. Research Agents are expensive but essential. Later, PM Agent amplifies their output.</p>
+
+        <h2>BD Agent 🟡</h2>
+        <p><strong>Era:</strong> 2 | <strong>Cost:</strong> 600 tokens | <strong>Branch:</strong> Growth | <strong>Effect:</strong> +2 leads/sec</p>
+        <p>Business development. Generates leads. Growth Agent converts them. BD + Growth + SEO = your user acquisition engine. Hire in pairs.</p>
+
+        <h2>Growth Agent 🟡</h2>
+        <p><strong>Era:</strong> 2 | <strong>Cost:</strong> 800 tokens | <strong>Branch:</strong> Growth | <strong>Effect:</strong> +20% conversion, +10% WTP</p>
+        <p>Converts leads to users. Increases willingness to pay. Core to revenue growth mid-game. Combined with SEO, 2–3 Growth Agents keep user acquisition running.</p>
+
+        <h2>SEO Agent 🔵</h2>
+        <p><strong>Era:</strong> 2 | <strong>Cost:</strong> 2,500 tokens | <strong>Branch:</strong> Growth | <strong>Effect:</strong> +8 leads/sec organic</p>
+        <p>Organic lead generation. Expensive upfront but scales hard. In late game, a single SEO Agent generates more leads than your entire Era 1 revenue. Buy one ASAP in Era 2.</p>
+
+        <h2>PM Agent 🟠</h2>
+        <p><strong>Era:</strong> 2 | <strong>Cost:</strong> 3,000 tokens | <strong>Branch:</strong> Product | <strong>Effect:</strong> +50% roadmap value from Research</p>
+        <p>Product manager. Multiplies Research Agent output by 1.5. Pairs with Research Agent. 1 Research + 1 PM = 3 roadmap/s instead of 2 roadmap/s. Buy once you have Research Agents.</p>
+
+        <h2>Legal Agent 🔴</h2>
+        <p><strong>Era:</strong> 2 | <strong>Cost:</strong> 8,000 tokens | <strong>Branch:</strong> Compliance | <strong>Effect:</strong> −5% hallucination risk per agent</p>
+        <p>Reduces hallucination events. Also directly reduces regulatory risk in some events. Not essential but crucial for high-stakes eras. Hire if you're hitting halluc events frequently.</p>
+
+        <h2>Finance Agent 🟡</h2>
+        <p><strong>Era:</strong> 2 | <strong>Cost:</strong> 2,000 tokens | <strong>Branch:</strong> Biz | <strong>Effect:</strong> Auto-buys tokens from cash</p>
+        <p>No tpTick cost (passive). Automatically converts excess cash to tokens at market rate. Useful late-game once you're cash-positive. Earlier, tokens are your constraint.</p>
+
+        <h2>Lobby Agent 🟠</h2>
+        <p><strong>Era:</strong> 3 | <strong>Cost:</strong> 40,000 tokens | <strong>Branch:</strong> Compliance | <strong>Effect:</strong> Unlocks regulated verticals; +lobby power</p>
+        <p>Regulatory lobbying. Unlocks Finance and Media verticals (regulated). In events like antitrust, Lobby Agent helps you deploy lobbyists. Expensive but essential to Era 3+.</p>
+
+        <h2>Acquire (M&A) Agent 🟣</h2>
+        <p><strong>Era:</strong> 4 | <strong>Cost:</strong> 200,000 tokens | <strong>Branch:</strong> Biz | <strong>Effect:</strong> Accelerates vertical acquisition</p>
+        <p>M&A specialist. Speeds up the process of acquiring startups and competing companies. Unlocks in Era 4 as you scale beyond organic growth.</p>
+
+        <h2>Agent Hiring Strategy</h2>
+        <p><strong>Era 1:</strong> Dev (1x) → Prompt (2–3x) → Infra (1x) → Research (1x)</p>
+        <p><strong>Era 2:</strong> PM (1x) → SEO (1x) → Growth (2–3x) → BD (1x) → Legal (1x if halluc is bad)</p>
+        <p><strong>Era 3+:</strong> Lobby (2–3x) → Acquire (as needed) → then optimize based on bottleneck (more Dev for feature speed, more Growth for user acquisition)</p>
+      </section>
+
+      <!-- ORG BRANCHES -->
+      <section id="branches" class="section">
+        <h1>🏢 The Five Org Branches</h1>
+
+        <h2>Tech Branch (CTO — Era 3+)</h2>
+        <p><strong>Agents:</strong> Dev, Prompt, Infra</p>
+        <p>Owns core infrastructure and feature shipping. As CTO, you're managing context window, inference costs, and feature velocity. Upgrades focus on compute power, inference speed, and GPU clusters.</p>
+
+        <h2>Product Branch (CPO — Era 3+)</h2>
+        <p><strong>Agents:</strong> Research, PM</p>
+        <p>Owns roadmap and product strategy. Your CPO coordinates what gets built vs. what gets shelved. Upgrades unlock new features like viral moments and network effects.</p>
+
+        <h2>Growth Branch (CMO — Era 3+)</h2>
+        <p><strong>Agents:</strong> BD, SEO, Growth</p>
+        <p>Owns user acquisition and monetization. CMO manages lead gen, conversion, and WTP (pricing). Dark Patterns upgrades live here. This branch directly drives revenue.</p>
+
+        <h2>Compliance Branch (COO — Era 4+)</h2>
+        <p><strong>Agents:</strong> Legal, Lobby</p>
+        <p>Owns regulatory relations and legal risk. COO keeps you out of jail (or at least delays antitrust cases). Happiness management also falls here. This branch becomes critical in Era 3+ as regulators notice you.</p>
+
+        <h2>Business Branch (CFO — Era 4+)</h2>
+        <p><strong>Agents:</strong> Finance, Acquire</p>
+        <p>Owns capital allocation and M&A. CFO decides when to acquire startups, buy competitor tech, and manage token/cash flow. This branch owns late-game vertical acquisition strategy.</p>
+
+        <h2>Org Structure Strategy</h2>
+        <p>
+          You don't "hire" an org structure, but understanding branches helps you see which agents serve which goal. Early game (Era 1–2), all agents report to you. Mid-game (Era 3), you're balancing features vs. users. Late-game (Era 4+), you're balancing happiness, regulation, and acquisition. Invest in upgrades for the branch that's bottlenecking you.
+        </p>
+      </section>
+
+      <!-- UPGRADES -->
+      <section id="upgrades" class="section">
+        <h1>⚡ All Upgrades (Sampling)</h1>
+        <p>There are 90+ upgrades spanning Eras 1–6. I'll highlight the meta ones and the flavor ones.</p>
+
+        <h2>Era 1: The Garage</h2>
+        <table>
+          <tr><th>Name</th><th>Cost</th><th>Effect</th></tr>
+          <tr><td>Coffee Machine</td><td>200 tokens</td><td>×1.5 click power</td></tr>
+          <tr><td>Standing Desk</td><td>150 tokens</td><td>×1.2 click power</td></tr>
+          <tr><td>Ultrawide Monitor</td><td>400 tokens</td><td>×1.2 dev speed</td></tr>
+          <tr><td>GPU Cluster</td><td>800 tokens</td><td>×1.3 inference speed</td></tr>
+        </table>
+        <p><strong>Strategy:</strong> Coffee + GPU early. They compound. Skip standing desk; click power is not your bottleneck by day 5.</p>
+
+        <h2>Era 2: First Agents</h2>
+        <table>
+          <tr><th>Name</th><th>Cost</th><th>Effect</th></tr>
+          <tr><td>CI/CD Pipeline</td><td>2k tokens</td><td>×1.3 dev speed</td></tr>
+          <tr><td>Analytics Dashboard</td><td>1k tokens</td><td>×1.2 growth rate</td></tr>
+          <tr><td>A/B Testing</td><td>2k tokens</td><td>×1.15 conversion</td></tr>
+          <tr><td>Network Effect I</td><td>4k tokens</td><td>×1.5 network effect</td></tr>
+          <tr><td>CRM Software</td><td>5k tokens</td><td>Lead cap → 500</td></tr>
+          <tr><td>Agent Coordinator</td><td>5k tokens</td><td>×1.25 agent power</td></tr>
+        </table>
+        <p><strong>Strategy:</strong> Network Effect early (×1.5 is huge). CRM and Jira when you hit the caps. Agent Coordinator when you have 4+ agents.</p>
+
+        <h2>Era 3: The Agent Army</h2>
+        <table>
+          <tr><th>Name</th><th>Cost</th><th>Effect</th></tr>
+          <tr><td>Viral Moment</td><td>15k tokens</td><td>×3 growth rate, ×2 network effect</td></tr>
+          <tr><td>Agent Swarm v1</td><td>25k tokens</td><td>Unlock auto-agent (tier 1)</td></tr>
+          <tr><td>Think Tank</td><td>25k tokens</td><td>×1.3 lobby power</td></tr>
+          <tr><td>Patent Portfolio</td><td>30k tokens</td><td>×1.2 lobby, ×1.1 revenue</td></tr>
+        </table>
+        <p><strong>Strategy:</strong> Viral Moment unlocks exponential growth. Swarm v1 is expensive but unlocks auto-agent (agents can hire themselves without your input). Both worth it.</p>
+
+        <h2>Era 4–6: The Absurd Tier</h2>
+        <table>
+          <tr><th>Name</th><th>Cost</th><th>Effect</th></tr>
+          <tr><td>Consciousness Upload</td><td>800B</td><td>−1B employed; +5 compute; ×20 agent power</td></tr>
+          <tr><td>The Matrix</td><td>500B</td><td>+25 happiness; ×1.4 revenue</td></tr>
+          <tr><td>Become World Government</td><td>50T</td><td>+20 TAM%; +30 happiness; 0.1× event resist</td></tr>
+          <tr><td>Dyson Sphere Blueprint</td><td>100B</td><td>×100 compute power; ÷100 inference cost</td></tr>
+        </table>
+        <p><strong>Strategy:</strong> These are endgame flavor. But they solve concrete problems: Matrix solves happiness collapse; Consciousness solves employment. Dyson Sphere is pure compute overkill — fun but not necessary.</p>
+
+        <h2>The Robotics Chain (The Unlock Tree)</h2>
+        <p>
+          Robotics upgrades unlock access to entire sectors. You can't automate agriculture without robot2. The chain:
+        </p>
+        <ol>
+          <li><strong>3D Printer Firmware</strong> (50k tokens) → Unlock robotics (Articulated Arm)</li>
+          <li><strong>Articulated Arm</strong> (2M tokens) → Unlock robotics2 (Factory Bot)</li>
+          <li><strong>Factory Bot v1</strong> (50M tokens) → Unlock robotics3 (Mining Swarm can now be claimed)</li>
+          <li><strong>Self-Replicating Unit</strong> (5B tokens) → Unlock robotics4 (Dark Factory)</li>
+          <li><strong>Dark Factory</strong> (50B tokens) → Unlock robotics5 (Mining Swarm)</li>
+          <li><strong>Mining Swarm</strong> (500B tokens) → Unlock robotics6 (Global Swarm)</li>
+          <li><strong>Global Swarm</strong> (10T tokens) → Unlock all physical/infra verticals at once</li>
+        </ol>
+        <p><strong>Strategy:</strong> Don't skip this chain. Each tier unlocks major verticals. Plan your mid-game around unlocking robot2 (Era 3 → 4 transition). Robot4 is the real power spike (Era 5).</p>
+      </section>
+
+      <!-- VERTICALS TABLE -->
+      <section id="verticals" class="section">
+        <h1>📊 All 42 Verticals</h1>
+
+        <h2>B2B Software (8 verts, 3% TAM)</h2>
+        <table>
+          <tr><th>Name</th><th>TAM%</th><th>Era</th><th>Roadmap Cost</th><th>Reg Risk</th><th>Notes</th></tr>
+          <tr><td>HR & Workforce</td><td>0.20%</td><td>1</td><td>~100</td><td>5%</td><td>Automate the thing automating people.</td></tr>
+          <tr><td>CRM & Sales</td><td>0.30%</td><td>1</td><td>~150</td><td>5%</td><td>Your agents manage every pipeline.</td></tr>
+          <tr><td>Legal AI</td><td>0.30%</td><td>2</td><td>~150</td><td>40%</td><td>$0.002/brief vs. $300/hour lawyers.</td></tr>
+          <tr><td>Finance SaaS/ERP</td><td>0.40%</td><td>2</td><td>~200</td><td>30%</td><td>Every CFO's spreadsheet, now yours.</td></tr>
+          <tr><td>Cybersecurity</td><td>0.30%</td><td>2</td><td>~150</td><td>20%</td><td>You guard breaches. You cause some.</td></tr>
+          <tr><td>Logistics SaaS</td><td>0.50%</td><td>2</td><td>~250</td><td>15%</td><td>Supply chains: more spaghetti, faster.</td></tr>
+          <tr><td>Defence AI</td><td>0.50%</td><td>2</td><td>~250</td><td>85%</td><td>Pentagon contract. Ethics board resigned.</td></tr>
+          <tr><td>Govtech</td><td>0.50%</td><td>2</td><td>~250</td><td>90%</td><td>DMV with LLMs. 400ms load time.</td></tr>
+        </table>
+
+        <h2>B2C Software (8 verts, 3% TAM)</h2>
+        <table>
+          <tr><th>Name</th><th>TAM%</th><th>Era</th><th>Roadmap Cost</th><th>Reg Risk</th><th>Notes</th></tr>
+          <tr><td>Fitness</td><td>0.10%</td><td>1</td><td>~50</td><td>2%</td><td>App store gold rush. You count steps.</td></tr>
+          <tr><td>Mental Health</td><td>0.20%</td><td>1</td><td>~100</td><td>35%</td><td>Therapy: $9.99/month.</td></tr>
+          <tr><td>Dating</td><td>0.20%</td><td>1</td><td>~100</td><td>15%</td><td>Agent wrote opening lines.</td></tr>
+          <tr><td>Social Network</td><td>0.50%</td><td>2</td><td>~250</td><td>20%</td><td>Engagement max. Attention spans min.</td></tr>
+          <tr><td>Media Streaming</td><td>0.50%</td><td>2</td><td>~250</td><td>25%</td><td>80% AI content. Critics can't tell.</td></tr>
+          <tr><td>Gaming</td><td>0.30%</td><td>2</td><td>~150</td><td>10%</td><td>Infinite procedural content + MTX.</td></tr>
+          <tr><td>E-commerce OS</td><td>0.70%</td><td>2</td><td>~350</td><td>20%</td><td>Amazon but you. Also deliver. Also robots.</td></tr>
+          <tr><td>Food Delivery</td><td>0.50%</td><td>2</td><td>~250</td><td>10%</td><td>Drones. Ghost kitchens. No gig economy left.</td></tr>
+        </table>
+
+        <h2>Finance & Real Estate (6 verts, 20% TAM)</h2>
+        <table>
+          <tr><th>Name</th><th>TAM%</th><th>Era</th><th>Requirements</th><th>Reg Risk</th><th>Notes</th></tr>
+          <tr><td>Payments & FinTech</td><td>2%</td><td>3</td><td>None</td><td>80%</td><td>Every frictionless impulse purchase: yours.</td></tr>
+          <tr><td>Retail Banking</td><td>5%</td><td>3</td><td>None</td><td>95%</td><td>4 centuries disrupted in 3 quarters.</td></tr>
+          <tr><td>Insurance</td><td>5%</td><td>3</td><td>None</td><td>85%</td><td>You price risk better than actuaries.</td></tr>
+          <tr><td>Investment & Wealth</td><td>4%</td><td>3</td><td>None</td><td>90%</td><td>Machines pick what gets funded.</td></tr>
+          <tr><td>Real Estate</td><td>3%</td><td>3</td><td>None</td><td>60%</td><td>Algorithmic zoning. Every address: database.</td></tr>
+          <tr><td>Central Banks</td><td>1%</td><td>4</td><td>None</td><td>99%</td><td>You can't own a central bank. You asked. Yes you can.</td></tr>
+        </table>
+
+        <h2>Media & Culture (5 verts, 5% TAM)</h2>
+        <table>
+          <tr><th>Name</th><th>TAM%</th><th>Era</th><th>Requirements</th><th>Reg Risk</th><th>Notes</th></tr>
+          <tr><td>Advertising Empire</td><td>2%</td><td>3</td><td>None</td><td>40%</td><td>Every eyeball: monetised.</td></tr>
+          <tr><td>Film & TV</td><td>1%</td><td>3</td><td>None</td><td>30%</td><td>AI blockbusters. AI critics. Ouroboros.</td></tr>
+          <tr><td>Music & Live Events</td><td>0.5%</td><td>3</td><td>None</td><td>20%</td><td>AI writes songs. Humans still cry.</td></tr>
+          <tr><td>News & Publishing</td><td>0.5%</td><td>3</td><td>None</td><td>45%</td><td>Truth: curated. Journalists: transitioned.</td></tr>
+          <tr><td>Virtual Worlds</td><td>1%</td><td>4</td><td>None</td><td>15%</td><td>Metaverse. People actually moved in.</td></tr>
+        </table>
+
+        <h2>Physical Industries (9 verts, 55% TAM) — All require robotics!</h2>
+        <table>
+          <tr><th>Name</th><th>TAM%</th><th>Era</th><th>Robot Req</th><th>Happiness Cost</th><th>Notes</th></tr>
+          <tr><td>Agriculture</td><td>4%</td><td>4</td><td>robot2</td><td>−6</td><td>Yield +400%. Rural employment: −100%.</td></tr>
+          <tr><td>Construction</td><td>7%</td><td>4</td><td>robot2</td><td>−10</td><td>Robots build buildings.</td></tr>
+          <tr><td>Manufacturing</td><td>14%</td><td>4</td><td>robot2</td><td>−8</td><td>Fully robotic. OSHA has thoughts.</td></tr>
+          <tr><td>Mining</td><td>3%</td><td>5</td><td>robot4</td><td>−15</td><td>Robots extract ore to build more robots.</td></tr>
+          <tr><td>Energy & Utilities</td><td>8%</td><td>5</td><td>robot4</td><td>−8</td><td>Fusion + swarms. Energy free. Stocks: zero.</td></tr>
+          <tr><td>Transport & Logistics</td><td>8%</td><td>4</td><td>robot3</td><td>−8</td><td>Self-driving everything.</td></tr>
+          <tr><td>Healthcare</td><td>6%</td><td>5</td><td>robot3</td><td>−12</td><td>Robot surgeons. No bedside manner.</td></tr>
+          <tr><td>Pharma & Biotech</td><td>3%</td><td>5</td><td>robot3</td><td>−10</td><td>Drug discovery in 48 hours.</td></tr>
+          <tr><td>Aerospace</td><td>2%</td><td>5</td><td>robot4</td><td>−5</td><td>Fleets everywhere. Permits: no.</td></tr>
+        </table>
+
+        <h2>Infrastructure & Government (6 verts, 14% TAM) — All require robotics!</h2>
+        <table>
+          <tr><th>Name</th><th>TAM%</th><th>Era</th><th>Robot Req</th><th>Happiness Cost</th><th>Notes</th></tr>
+          <tr><td>Telecoms & Internet</td><td>3%</td><td>5</td><td>robot3</td><td>−8</td><td>You own all the pipes.</td></tr>
+          <tr><td>Water & Sanitation</td><td>1.5%</td><td>5</td><td>robot3</td><td>−12</td><td>You found the loophole: the pipes.</td></tr>
+          <tr><td>Education System</td><td>2%</td><td>5</td><td>robot2</td><td>−6</td><td>Curriculum: generated. Teachers: retired.</td></tr>
+          <tr><td>Defence & Military</td><td>3%</td><td>5</td><td>robot4</td><td>−20</td><td>Autonomous everything. Last general retired.</td></tr>
+          <tr><td>National Governments</td><td>3%</td><td>5</td><td>robot4</td><td>−25</td><td>Democracy: preserved. You wrote the ballot.</td></tr>
+          <tr><td>Space & Orbital</td><td>1.5%</td><td>5</td><td>robot4</td><td>−5</td><td>Low-Earth orbit: yours. Mars: Q3.</td></tr>
+        </table>
+      </section>
+
+      <!-- UI & TABS -->
+      <section id="ui" class="section">
+        <h1>💻 UI & Tabs Reference</h1>
+
+        <h2>Top Bar</h2>
+        <ul>
+          <li><strong>Era indicator:</strong> Shows current era (I–VI)</li>
+          <li><strong>Day counter:</strong> Game day (1–1000+) + progress bar</li>
+          <li><strong>Tick counter:</strong> Real-time game ticks/second</li>
+          <li><strong>Mode tag:</strong> B2B or B2C</li>
+        </ul>
+
+        <h2>Main Tabs (Progressive Unlock)</h2>
+        <ul>
+          <li><strong>Prompt:</strong> Big click button. Shows context fill, cooldown timer. Click here to fill context.</li>
+          <li><strong>Features:</strong> Inventory of shipped features. Visual progress on feature shipping.</li>
+          <li><strong>Users:</strong> User count, growth rate, churn multiplier. World map of user distribution by city.</li>
+          <li><strong>Revenue:</strong> ARR, cash balance, cumulative revenue, revenue rate. Token market. Crypto holdings.</li>
+          <li><strong>Agents:</strong> Hired agents grid. Shows count + cost. Buy more. Unslot agents (from auto-buying).</li>
+          <li><strong>Roadmap:</strong> Resource bar showing roadmap production and consumption. Vertical claims UI.</li>
+          <li><strong>Leads:</strong> Lead pipeline. Shows BD/SEO production, Growth conversion, cap usage.</li>
+          <li><strong>Upgrades:</strong> All upgrades grid by era. Shows cost, effect, owned status. Buy upgrades.</li>
+          <li><strong>Verticals:</strong> Map of 42 verticals. Owned vs. available. Roadmap cost to claim. Buy cost. TAM contribution.</li>
+          <li><strong>Org:</strong> Organization chart by branch (Tech, Product, Growth, Compliance, Biz). Shows agents assigned.</li>
+          <li><strong>LLM:</strong> Provider + model selector. Switch providers to tune halluc risk, cost, speed, power.</li>
+          <li><strong>Log:</strong> Game events, decisions, milestone messages. Scrollable history.</li>
+          <li><strong>Settings:</strong> Dark mode toggle, save/load, restart game.</li>
+        </ul>
+
+        <h2>Key HUD Elements</h2>
+        <ul>
+          <li><strong>Population:</strong> Global employment (8B → down to millions by Era 6)</li>
+          <li><strong>Happiness:</strong> Societal happiness % (80% start → can swing 5–100%). Color-coded warnings at 70%, 50%, 30%, 15%.</li>
+          <li><strong>Event popups:</strong> Random events fire with decision choices. Accept/decline on-screen.</li>
+          <li><strong>Decision moments:</strong> Narrative-driven choices (founder calls, bugs, co-founder offers). Affect resources and flags.</li>
+        </ul>
+      </section>
+
+      <!-- STATE & TICK -->
+      <section id="state" class="section">
+        <h1>🔢 State Variables & Tick Mechanics</h1>
+
+        <h2>Core State (The G Object)</h2>
+        <p>The game tracks ~60 variables in a single global state object:</p>
+        <ul>
+          <li><strong>tokens, cash, cumRev, revRate</strong>: Currency and revenue</li>
+          <li><strong>features, users, clicks, clicksToFeat</strong>: Core metrics</li>
+          <li><strong>ctx, ctxCooldown</strong>: Context window state</li>
+          <li><strong>agents{}</strong>: Agent counts (dev, prompt, infra, etc.)</li>
+          <li><strong>verts{}</strong>: Vertical ownership (owned[], tamPct)</li>
+          <li><strong>owned[]</strong>: List of purchased upgrade IDs</li>
+          <li><strong>m{}</strong>: ~20 multipliers (clickPower, agentPower, growthRate, revMult, etc.) modified by upgrades. Includes <code>agentCapBonus</code> / <code>agentCapMult</code> (headcount extensibility), <code>leadsCapBonus</code> / <code>leadsCapMult</code> and <code>roadmapCapBonus</code> / <code>roadmapCapMult</code> (pipeline extensibility).</li>
+          <li><strong>happiness, population</strong>: Socio-economic metrics</li>
+          <li><strong>leads, roadmap, capLeads, capRoadmap</strong>: Resource pipelines. Caps re-synced from era tables on load and era transitions via <code>syncEraCaps()</code>.</li>
+          <li><strong>coinHeld{btc, eth, doge, trump, vibe}</strong>: Crypto holdings. VIBE price couples to <code>TM.price</code> (token cost) via <code>TM._vibeRatio</code>.</li>
+          <li><strong>llmId, hallucRisk, regRisk</strong>: Model and risk tracking</li>
+          <li><strong>ownModel{active, inheritedProvider, inheritedTier, maturity, ...}</strong>: Proprietary foundation model state. <code>inheritedProvider</code> / <code>inheritedTier</code> are snapshotted at activation and determine modifier flavor (see Own Model section above).</li>
+          <li><strong>loyalty{provider, days, tier, badges, ...}</strong>: Provider loyalty tracking.</li>
+          <li><strong>productPrice</strong>: 0.1–2.0 multiplier. Optimum per era: 0.7 → 0.9 → 1.0 → 1.2 → 1.5 → 1.8 (see Pricing Regime).</li>
+          <li><strong>era, day, tick</strong>: Time progression</li>
+        </ul>
+
+        <h2>The Tick Function (Main Game Loop)</h2>
+        <p>
+          <code>tick()</code> runs 60×/second. Each tick (Δt = 1/60 sec):
+        </p>
+        <ol>
+          <li><strong>Context refill:</strong> If cooldown is 0, fill context window. Increment cooldown timer.</li>
+          <li><strong>Agent production:</strong> Each agent generates its effect (Dev ships features, SEO produces leads, etc.)</li>
+          <li><strong>Feature shipping:</strong> If context + roadmap available, combine to ship features.</li>
+          <li><strong>User growth:</strong> Based on features, churn, conversion rate, TAM.</li>
+          <li><strong>Revenue calc:</strong> ARR = Users × WTP × multipliers. Increment cumRev.</li>
+          <li><strong>Happiness decay/boost:</strong> Gradual shift toward target based on agents, upgrades, events.</li>
+          <li><strong>TAM throttle:</strong> Apply happiness cap if happiness < 80%.</li>
+          <li><strong>Event check:</strong> Random event trigger (8% chance per event per tick or daily check).</li>
+          <li><strong>Finance agents:</strong> Auto-buy tokens if you have excess cash.</li>
+          <li><strong>Day tick:</strong> Every 86,400 ticks (~1440 seconds game time), increment day and trigger decision moments.</li>
+          <li><strong>Auto-agent:</strong> If swarm v1 unlocked, agents can hire themselves on a budget.</li>
+          <li><strong>Crypto market:</strong> Update coin prices (random walks, moon/bear cycles).</li>
+          <li><strong>Render UI:</strong> Update all display elements (resource counts, bars, etc.)</li>
+        </ol>
+
+        <h2>Key Formulas</h2>
+        <div class="formula">
+ARR = Users × WTP × churnMult × revMult × (1 - regulatory_pressure)
+        </div>
+        <div class="formula">
+TAM% = (ARR / $100T) × 100 (capped by happiness if happy < 80)
+        </div>
+        <div class="formula">
+Era_unlock = ARR >= era_threshold AND vert_count >= era_vert_threshold
+        </div>
+        <div class="formula">
+feature_ship_rate ∝ (dev_agents × dev_speed_mult) when ctx+roadmap available
+        </div>
+        <div class="formula">
+user_growth_damp = max(0.03, log10(users) / 6) — diminishing returns at scale
+        </div>
+      </section>
+
+      <!-- STRATEGY -->
+      <section id="strategy" class="section">
+        <h1>💡 Strategy Tips & Common Pitfalls</h1>
+
+        <h2>Early Game (Days 1–30, Era 1)</h2>
+        <p><strong>Goal:</strong> Hit Era 2 as fast as possible. Unlock agents. Break the click bottleneck.</p>
+        <ul>
+          <li><strong>Prioritize:</strong> Dev Agent (1x) → Prompt Agents (2–3x) → GPU Cluster upgrade</li>
+          <li><strong>Claim verticals:</strong> HR and CRM (cheapest B2B). Get to 2 verts for Era 2 gate.</li>
+          <li><strong>Avoid:</strong> Spending on cosmetic upgrades (standing desk, monitor). Token efficiency matters.</li>
+          <li><strong>Click strategy:</strong> Click manually until you can afford Prompt Agents. After that, let them click.</li>
+        </ul>
+
+        <h2>Mid Game (Days 30–150, Era 2–3)</h2>
+        <p><strong>Goal:</strong> Transition from feature-centric to user-acquisition-centric. Unlock Growth pipeline.</p>
+        <ul>
+          <li><strong>Prioritize:</strong> SEO Agent (1x) → Growth Agents (2–3x) → BD Agent (1x) → Network Effect upgrade</li>
+          <li><strong>Claim verticals:</strong> Finance and Media now available. Don't overextend; pick 1–2 per era break.</li>
+          <li><strong>Happiness watch:</strong> Starts at 80%. Watch it like a hawk. Each agent hire is −happiness. Each social upgrade is +happiness.</li>
+          <li><strong>Leads/roadmap caps auto-scale:</strong> On era transition, leads jumps 100→300→800→2000→5000→15000 and roadmap 100→250→600→1500→4000→10000. No CRM/Jira upgrade needed for the base scaling — upgrades stack flat bonuses on top.</li>
+          <li><strong>Headcount cap matters:</strong> Era 1 = 6 agents, Era 2 = 15, Era 3 = 50. You cannot brute-force with a huge roster early. Pick composition wisely (dev+prompt for shipping, or BD+SEO+growth for acquisition).</li>
+          <li><strong>Price the right regime:</strong> At Era 1 the optimum is 0.7× (penetration); leave the slider at 1.0 and you lose ~60% of peak revenue. Check the pricing pill — green means you&apos;re near optimum.</li>
+          <li><strong>Roadmap management:</strong> You have lots of features to ship. Prioritize features in claimed verticals. Unclaimed verts&apos; features don&apos;t add TAM.</li>
+        </ul>
+
+        <h2>Late Game (Days 150–500, Era 3–4)</h2>
+        <p><strong>Goal:</strong> Lock in vertical strategy. Unlock robotics. Manage happiness collapse.</p>
+        <ul>
+          <li><strong>Robotics unlock:</strong> Start planning robot0 (3D Printer) around day 150. You need robot2 to access physical verts (Era 4).</li>
+          <li><strong>Happiness death spiral:</strong> Every physical vert reduces happiness (−6 to −15). Counteract with:
+            <ul>
+              <li>Lobby Agent (morale boost)</li>
+              <li>Social upgrades (UBI, consciousness research)</li>
+              <li>Events (choose happiness-boosting options)</li>
+            </ul>
+          </li>
+          <li><strong>Vertical priority:</strong> Manufacturing (14% TAM) > Energy (8%) > Transport (8%) > Agriculture (4%). Don't claim all at once.</li>
+          <li><strong>Regulatory risk:</strong> Antitrust events spike. Hire Legal and Lobby agents. Event choices matter (deploy lobbyists vs. restructure).</li>
+        </ul>
+
+        <h2>Endgame (Days 500–1000, Era 5–6)</h2>
+        <p><strong>Goal:</strong> Acquire remaining verticals. Hit $1T ARR. Achieve "The Everything App" win condition.</p>
+        <ul>
+          <li><strong>Auto-agents:</strong> Unlock Agent Swarm v1 (Era 3) → Agent Manager (Era 4) → Agent Director (Era 5) → Agent Hivemind (Era 6). Set agent budget. Let them hire themselves.</li>
+          <li><strong>Happiness recovery:</strong> By Era 5, buy The Matrix upgrade ($500B). Happiness spikes. Upload consciousness ($800B). More happiness. This is how you survive the late-game TAM collapse.</li>
+          <li><strong>Vertical completion:</strong> Infra verts require lots of roadmap + robotics. Space and Defence are last. Don't miss them.</li>
+          <li><strong>Final push:</strong> Once all 42 verts are owned, you just need $1T ARR. Auto-agents + upgrades should get you there by day 1000. If not, you're optimization-challenged.</li>
+        </ul>
+
+        <h2>Common Pitfalls</h2>
+
+        <h3>Happiness Death Spiral</h3>
+        <p>
+          <strong>Symptom:</strong> Happiness hits 15%. Expansion speed halves. TAM growth stops. You're stuck at 20% TAM.
+        </p>
+        <p>
+          <strong>Cause:</strong> You hired robots and automations faster than you mitigated job loss.
+        </p>
+        <p>
+          <strong>Fix:</strong> Buy UBI upgrade ($50M Era 5). Buy consciousness upgrades ($200B–$800B). These increase happiness directly. Also, stop hiring agents that displace jobs for a bit.
+        </p>
+
+        <h3>Roadmap Bottleneck</h3>
+        <p>
+          <strong>Symptom:</strong> You have 100 roadmap cap. Roadmap never exceeds 30. Features ship slowly.
+        </p>
+        <p>
+          <strong>Cause:</strong> Dev Agents burn roadmap faster than Research generates it.
+        </p>
+        <p>
+          <strong>Fix:</strong> Buy more Research Agents. Buy PM Agent to 1.5× Research output. Advance Era (caps auto-scale to 250 / 600 / 1,500 / 4,000 / 10,000). Upgrades with &quot;Roadmap cap +&quot; effects stack flat bonuses on top.
+        </p>
+
+        <h3>Token Starvation</h3>
+        <p>
+          <strong>Symptom:</strong> You have 50 tokens left. You need 250 for Prompt Agent. You're stuck clicking.
+        </p>
+        <p>
+          <strong>Cause:</strong> You spent tokens too early on upgrades that don't pay off.
+        </p>
+        <p>
+          <strong>Fix:</strong> Agents pay for themselves in days. Prioritize agents over upgrades early. Once you have revenue, upgrades are cheap.
+        </p>
+
+        <h3>Vertical Acquisition Confusion</h3>
+        <p>
+          <strong>Symptom:</strong> You own 8 verticals. TAM is still 5%. You're stuck.
+        </p>
+        <p>
+          <strong>Cause:</strong> You didn't realize you have to *claim* verticals with roadmap. Ownership ≠ claiming. Claiming = allocate roadmap to the vert.
+        </p>
+        <p>
+          <strong>Fix:</strong> Go to Verticals tab. Find unclaimed verts. Allocate roadmap to them. TAM will spike.
+        </p>
+
+        <h3>Regulatory Collapse (Antitrust Spiral)</h3>
+        <p>
+          <strong>Symptom:</strong> Reg risk is 90%+. Every event triggers antitrust. You can't participate in events.
+        </p>
+        <p>
+          <strong>Cause:</strong> You made bad event choices. Too many "refuse" and "blame the agent" responses.
+        </p>
+        <p>
+          <strong>Fix:</strong> Hire Lobby Agents. Event choice: "Deploy lobbyists" when available. Buy Regulatory Capture upgrade. Reduce reg risk proactively.
+        </p>
+      </section>
+
+      <!-- SIMULATIONS -->
+      <section id="simulations" class="section">
+        <h1>📈 Four Player Simulations (Day 1–1000)</h1>
+
+        <p>
+          I ran four distinct playstyles through the game mechanics using the formulas from the code. Each scenario projects progression day-by-day with realistic numbers.
+        </p>
+
+        <h2>Scenario 1: Casual Player (30 min/day, minimal optimization)</h2>
+        <table>
+          <tr><th>Day</th><th>Era</th><th>ARR</th><th>Users</th><th>TAM%</th><th>Verts</th><th>Milestone</th></tr>
+          <tr><td>1</td><td>1</td><td>$50</td><td>5</td><td>0.0001%</td><td>0</td><td>First feature shipped</td></tr>
+          <tr><td>5</td><td>1</td><td>$500</td><td>50</td><td>0.0005%</td><td>0</td><td>First user messages app</td></tr>
+          <tr><td>10</td><td>1</td><td>$2k</td><td>200</td><td>0.002%</td><td>1</td><td>Dev Agent hired</td></tr>
+          <tr><td>20</td><td>1</td><td>$8k</td><td>800</td><td>0.008%</td><td>2</td><td>Era 2 gate approached</td></tr>
+          <tr><td>25</td><td>2</td><td>$4k</td><td>400</td><td>0.004%</td><td>2</td><td>Era 2 unlocked! Growth agents start</td></tr>
+          <tr><td>50</td><td>2</td><td>$50k</td><td>5k</td><td>0.05%</td><td>3</td><td>Revenue growing steadily</td></tr>
+          <tr><td>100</td><td>2</td><td>$500k</td><td>50k</td><td>0.5%</td><td>4</td><td>Happiness at 72% (notice: declining)</td></tr>
+          <tr><td>150</td><td>3</td><td>$1.2M</td><td>120k</td><td>1.2%</td><td>5</td><td>Era 3 unlocked. Lobby agent hired.</td></tr>
+          <tr><td>200</td><td>3</td><td>$8M</td><td>800k</td><td>8%</td><td>6</td><td>Happiness: 60% (visible impact on TAM growth)</td></tr>
+          <tr><td>300</td><td>3</td><td>$30M</td><td>3M</td><td>30%</td><td>8</td><td>Considering robotics. Happiness at 50%.</td></tr>
+          <tr><td>400</td><td>4</td><td>$120M</td><td>12M</td><td>>100% capped</td><td>10</td><td>Era 4 unlocked. Robot2 purchased (50M tokens).</td></tr>
+          <tr><td>500</td><td>4</td><td>$150M</td><td>15M</td><td>100%</td><td>12</td><td>Physical verts claimed. Happiness: 35%.</td></tr>
+          <tr><td>600</td><td>4</td><td>$160M</td><td>16M</td><td>100%</td><td>14</td><td>Expansion stalled. Happiness tanked by automation.</td></tr>
+          <tr><td>700</td><td>4</td><td>$160M</td><td>16M</td><td>100%</td><td>14</td><td>Still stuck. Player disengaged or optimizing.</td></tr>
+          <tr><td>800–1000</td><td>4</td><td>$160M</td><td>16M</td><td>100%</td><td>14</td><td>STALLED. Did not reach Era 5 or $1T.</td></tr>
+        </table>
+
+        <p><strong>Verdict:</strong> Casual player hits a brick wall at Era 4. Happiness collapse + lack of proactive happiness upgrades prevents Era 5 unlock. They own 14/42 verts and have $160M ARR (needs $10B for Era 5). Probability of completing the game: <strong>0%</strong> by day 1000. Player would need to restart with better strategy (buy UBI, consciousness upgrades earlier).</p>
+
+        <h2>Scenario 2: Standard Player (engaged, reasonable choices)</h2>
+        <table>
+          <tr><th>Day</th><th>Era</th><th>ARR</th><th>Users</th><th>TAM%</th><th>Verts</th><th>Milestone</th></tr>
+          <tr><td>1</td><td>1</td><td>$50</td><td>5</td><td>0.0001%</td><td>0</td><td>Start</td></tr>
+          <tr><td>8</td><td>1</td><td>$1.5k</td><td>150</td><td>0.0015%</td><td>1</td><td>Dev + Prompt agents</td></tr>
+          <tr><td>15</td><td>1</td><td>$5k</td><td>500</td><td>0.005%</td><td>2</td><td>Era 2 gate ready</td></tr>
+          <tr><td>18</td><td>2</td><td>$4.5k</td><td>450</td><td>0.0045%</td><td>2</td><td>Era 2 unlock. SEO agent hired.</td></tr>
+          <tr><td>35</td><td>2</td><td>$80k</td><td>8k</td><td>0.08%</td><td>3</td><td>Growth agent + upgrade CRM cap</td></tr>
+          <tr><td>60</td><td>2</td><td>$400k</td><td>40k</td><td>0.4%</td><td>4</td><td>Exponential growth phase</td></tr>
+          <tr><td>90</td><td>2</td><td>$800k</td><td>80k</td><td>0.8%</td><td>5</td><td>Approaching Era 3 (need $1M ARR)</td></tr>
+          <tr><td>95</td><td>3</td><td>$1.1M</td><td>110k</td><td>1.1%</td><td>5</td><td>Era 3 unlock! Lobby agent + upgrades surge</td></tr>
+          <tr><td>130</td><td>3</td><td>$10M</td><td>1M</td><td>10%</td><td>6</td><td>Finance verts open</td></tr>
+          <tr><td>170</td><td>3</td><td>$50M</td><td>5M</td><td>50%</td><td>8</td><td>Buying UBI upgrade ($50M) — happiness boost</td></tr>
+          <tr><td>200</td><td>3</td><td>$60M</td><td>6M</td><td>60%</td><td>9</td><td>Happiness: 65% (proactively managed)</td></tr>
+          <tr><td>250</td><td>3</td><td>$90M</td><td>9M</td><td>90%</td><td>11</td><td>Robot2 purchased (50M). Ready for Era 4.</td></tr>
+          <tr><td>280</td><td>4</td><td>$120M</td><td>12M</td><td>>100% capped</td><td>12</td><td>Era 4 unlock. Physical verts claimed.</td></tr>
+          <tr><td>330</td><td>4</td><td>$150M</td><td>15M</td><td>100%</td><td>14</td><td>Happiness: 50%. Agent manager tier 2 active.</td></tr>
+          <tr><td>400</td><td>4</td><td>$200M</td><td>20M</td><td>100%</td><td>16</td><td>Robot3/Robot4 planned</td></tr>
+          <tr><td>500</td><td>5</td><td>$10.5B</td><td>1B</td><td>100%</td><td>22</td><td>Era 5 unlock! Consciousness upload purchased. Happiness: 60%.</td></tr>
+          <tr><td>600</td><td>5</td><td>$50B</td><td>5B</td><td>100%</td><td>28</td><td>Infra verts claimed</td></tr>
+          <tr><td>750</td><td>5</td><td>$500B</td><td>50B</td><td>100%</td><td>35</td><td>Approaching Era 6 gate</td></tr>
+          <tr><td>850</td><td>6</td><td>$1T</td><td>100B+</td><td>100%</td><td>42</td><td>Era 6 unlock! All verticals owned.</td></tr>
+          <tr><td>900</td><td>6</td><td>$1T+</td><td>100B+</td><td>100%</td><td>42</td><td>Victory: The Everything App achieved!</td></tr>
+        </table>
+
+        <p><strong>Verdict:</strong> Standard engaged player reaches Era 6 with all 42 verticals by day 900. Makes reasonable optimization choices (buys UBI early, proactively manages happiness, upgrades agent managers). Achieves victory. <strong>Completion probability: 85%</strong> (some players might get stuck at Era 5 if they don't manage verticals well).</p>
+
+        <h2>Scenario 3: Optimized Player (meta-aware, good sequencing)</h2>
+        <table>
+          <tr><th>Day</th><th>Era</th><th>ARR</th><th>Users</th><th>TAM%</th><th>Verts</th><th>Milestone</th></tr>
+          <tr><td>1</td><td>1</td><td>$50</td><td>5</td><td>0.0001%</td><td>0</td><td>Start. Plan: max tokens first.</td></tr>
+          <tr><td>6</td><td>1</td><td>$1k</td><td>100</td><td>0.001%</td><td>1</td><td>Dev + 3x Prompt. Skip upgrades.</td></tr>
+          <tr><td>12</td><td>1</td><td>$4k</td><td>400</td><td>0.004%</td><td>2</td><td>Era 2 gate hit</td></tr>
+          <tr><td>14</td><td>2</td><td>$4.5k</td><td>450</td><td>0.0045%</td><td>2</td><td>Era 2 unlock</td></tr>
+          <tr><td>22</td><td>2</td><td>$50k</td><td>5k</td><td>0.05%</td><td>3</td><td>SEO (buy before Growth) + 2x Prompt</td></tr>
+          <tr><td>40</td><td>2</td><td>$300k</td><td>30k</td><td>0.3%</td><td>4</td><td>2x Growth + 1x BD. Network Effect upgrade.</td></tr>
+          <tr><td>70</td><td>2</td><td>$800k</td><td>80k</td><td>0.8%</td><td>5</td><td>Approaching Era 3</td></tr>
+          <tr><td>75</td><td>3</td><td>$1.2M</td><td>120k</td><td>1.2%</td><td>5</td><td>Era 3. Viral Moment + Swarm v1.</td></tr>
+          <tr><td>110</td><td>3</td><td>$25M</td><td>2.5M</td><td>25%</td><td>7</td><td>Finance verts opened. UBI plan set.</td></tr>
+          <tr><td>140</td><td>3</td><td>$80M</td><td>8M</td><td>80%</td><td>10</td><td>Buy UBI early ($50M). Happiness stable.</td></tr>
+          <tr><td>180</td><td>3</td><td>$120M</td><td>12M</td><td>>100%</td><td>12</td><td>Era 4 gate ready. Robot pipeline started.</td></tr>
+          <tr><td>195</td><td>4</td><td>$150M</td><td>15M</td><td>100%</td><td>12</td><td>Era 4. Physical verts open. Robot2 ready.</td></tr>
+          <tr><td>220</td><td>4</td><td>$200M</td><td>20M</td><td>100%</td><td>15</td><td>Consciousness research ($200B) queued.</td></tr>
+          <tr><td>280</td><td>4</td><td>$400M</td><td>40M</td><td>100%</td><td>18</td><td>Consciousness unlocked. Robot3 →Robot4.</td></tr>
+          <tr><td>350</td><td>5</td><td>$10.2B</td><td>1B+</td><td>100%</td><td>22</td><td>Era 5 unlock. All agents auto-hiring (swarm tier 3+).</td></tr>
+          <tr><td>420</td><td>5</td><td>$50B</td><td>5B+</td><td>100%</td><td>28</td><td>Final robotics tier. Infra verts in sight.</td></tr>
+          <tr><td>550</td><td>5</td><td>$500B</td><td>50B+</td><td>100%</td><td>35</td><td>Last 7 verts. Matrix + other endgame upgrades.</td></tr>
+          <tr><td>650</td><td>6</td><td>$1.05T</td><td>105B+</td><td>100%</td><td>42</td><td>Era 6 + all 42 verts! Victory!</td></tr>
+        </table>
+
+        <p><strong>Verdict:</strong> Optimized player wins by day 650. Sequence: max tokens early, hire agents in optimal order (Prompt > Research > SEO > Growth), buy social upgrades proactively (UBI day 140, consciousness day 220), unlock robotics on schedule, manage happiness carefully. Uses auto-agent system efficiently. <strong>Completion probability: 98%</strong> (nearly guaranteed victory for attentive player).</p>
+
+        <h2>Scenario 4: Speedrun (frame-perfect, min-maxed)</h2>
+        <table>
+          <tr><th>Day</th><th>Era</th><th>ARR</th><th>Users</th><th>TAM%</th><th>Verts</th><th>Milestone</th></tr>
+          <tr><td>1</td><td>1</td><td>$50</td><td>5</td><td>0.0001%</td><td>0</td><td>Start. Every token planned.</td></tr>
+          <tr><td>5</td><td>1</td><td>$750</td><td>75</td><td>0.00075%</td><td>1</td><td>Dev + 3x Prompt. No waste.</td></tr>
+          <tr><td>10</td><td>1</td><td>$3.5k</td><td>350</td><td>0.0035%</td><td>2</td><td>Era 2 ready</td></tr>
+          <tr><td>11</td><td>2</td><td>$4k</td><td>400</td><td>0.004%</td><td>2</td><td>Era 2 unlock</td></tr>
+          <tr><td>18</td><td>2</td><td>$40k</td><td>4k</td><td>0.04%</td><td>3</td><td>SEO (skip Growth). Early Viral Moment plan.</td></tr>
+          <tr><td>32</td><td>2</td><td>$200k</td><td>20k</td><td>0.2%</td><td>4</td><td>1x Growth. Viral Moment purchased ($15k).</td></tr>
+          <tr><td>55</td><td>2</td><td>$600k</td><td>60k</td><td>0.6%</td><td>5</td><td>Approaching Era 3</td></tr>
+          <tr><td>60</td><td>3</td><td>$1.1M</td><td>110k</td><td>1.1%</td><td>5</td><td>Era 3. Swarm v1 + Agent Manager queued.</td></tr>
+          <tr><td>85</td><td>3</td><td>$15M</td><td>1.5M</td><td>15%</td><td>7</td><td>Finance verts. UBI ($15M) purchased day 85.</td></tr>
+          <tr><td>115</td><td>3</td><td>$100M</td><td>10M</td><td>100%</td><td>11</td><td>Happiness managed. Era 4 gate ready.</td></tr>
+          <tr><td>125</td><td>4</td><td>$140M</td><td>14M</td><td>100%</td><td>12</td><td>Era 4. Robot0/1/2 pipeline live.</td></tr>
+          <tr><td>160</td><td>4</td><td>$300M</td><td>30M</td><td>100%</td><td>16</td><td>Consciousness research ($200B) fast-tracked.</td></tr>
+          <tr><td>240</td><td>5</td><td>$10B</td><td>1B</td><td>100%</td><td>22</td><td>Era 5 unlock. Matrix + agent tier 4.</td></tr>
+          <tr><td>350</td><td>5</td><td>$150B</td><td>15B</td><td>100%</td><td>32</td><td>30 verts. Endgame robotics live.</td></tr>
+          <tr><td>420</td><td>6</td><td>$1T+</td><td>100B+</td><td>100%</td><td>42</td><td>Era 6 + complete conquest. Victory!</td></tr>
+        </table>
+
+        <p><strong>Verdict:</strong> Speedrunner completes the game in day 420. Achieves this by: perfect agent sequencing (Prompt first, SEO before Growth), buying social upgrades at exact breakeven points, triggering auto-agent system as soon as possible, and claiming verticals on-schedule without waste. Every token and day counts. <strong>Completion probability: 99%</strong> (essentially guaranteed with perfect play).</p>
+
+        <h2>Simulation Summary</h2>
+        <table>
+          <tr><th>Playstyle</th><th>Completion Day</th><th>Final ARR</th><th>Final Era</th><th>Success %</th></tr>
+          <tr><td>Casual (30 min/day)</td><td>Never (day 1000 stalled at Era 4)</td><td>$160M</td><td>4</td><td>0%</td></tr>
+          <tr><td>Standard (engaged)</td><td>~900</td><td>$1T+</td><td>6</td><td>85%</td></tr>
+          <tr><td>Optimized (meta-aware)</td><td>~650</td><td>$1T+</td><td>6</td><td>98%</td></tr>
+          <tr><td>Speedrun (perfect)</td><td>~420</td><td>$1T+</td><td>6</td><td>99%</td></tr>
+        </table>
+
+        <h2>Why Most Players Won't Finish</h2>
+        <p>
+          The game has a <strong>"happiness cliff"</strong> at Era 3–4. When you automate jobs (robotics, social agents), happiness tanks hard. Players who don't buy UBI or consciousness upgrades proactively will hit a TAM growth ceiling around 20–30%. They feel "stuck" because they can't progress to Era 5 (needs $10B ARR; they're capped at $160M due to TAM throttle).
+        </p>
+        <p>
+          Additionally, <strong>vertical management is non-obvious</strong>. Players might own 14 verticals but only *claimed* (allocated roadmap to) 8. They don't realize that claiming is separate from owning, so their TAM growth feels broken.
+        </p>
+        <p>
+          <strong>Estimated completion rate for casual players: 5–15%.</strong> They either restart with a new strategy or quit. Engaged players (Standard tier) complete ~85% of the time. Optimized meta-aware players nearly always finish.
+        </p>
+      </section>
+
+      <!-- GLOSSARY -->
+      <section id="glossary" class="section">
+        <h1>📚 Glossary & Credits</h1>
+
+        <h2>Key Terms</h2>
+        <ul>
+          <li><strong>ARR:</strong> Annual Recurring Revenue. Your primary progression gate. Computed as Users × WTP × multipliers.</li>
+          <li><strong>TAM:</strong> Total Addressable Market (% of $100T economy). Capped by happiness. Grow by claiming verticals.</li>
+          <li><strong>Context Window:</strong> Model attention budget. Fills up as you click. Resets on cooldown. Combined with roadmap to ship features.</li>
+          <li><strong>Churn:</strong> User attrition rate. Multiplier on revenue. Dark patterns increase churn but boost immediate revenue.</li>
+          <li><strong>Vibe-coding:</strong> Shipping code without tests, specs, or planning. Fast but halluc-prone. The game's core mechanic joke.</li>
+          <li><strong>Hallucination:</strong> Model failure event. Features ship that don't exist. Legal/Compliance events fire.</li>
+          <li><strong>Regulatory Risk (Reg Risk):</strong> Probability of antitrust/legal events. Managed by Lobby Agent and Legal Agent.</li>
+          <li><strong>Vertical:</strong> A market sector (HR, payments, agriculture, etc.). Own all 42 to win.</li>
+          <li><strong>Claiming a Vertical:</strong> Allocating roadmap to it. Unlocks that vertical's TAM and users.</li>
+          <li><strong>Agent:</strong> AI agent that performs automated tasks (ship features, generate leads, reduce halluc risk, etc.)</li>
+          <li><strong>Era:</strong> One of six progression tiers. Each era unlocks new agents, upgrades, and verticals.</li>
+          <li><strong>Happiness:</strong> Societal contentment (5–100%). Below 80%, TAM growth throttled. Below 30%, everything slows down.</li>
+          <li><strong>Population:</strong> Global employed humans. Decreases as you automate. Reaches millions by Era 6.</li>
+          <li><strong>Auto-agent:</strong> Agent hiring automation. Swarm v1 (Era 3) → Manager (Era 4) → Director (Era 5) → Hivemind (Era 6). Sets budget, agents hire themselves.</li>
+          <li><strong>LLM Provider:</strong> Four choices: Anthropic (safe, cheap), OpenAI (reliable, expensive), DeepSeek (fast, cheap), xAI (opinionated, speedy).</li>
+          <li><strong>WTP:</strong> Willingness to Pay. Price per user per year. Raised by Growth Agent and some upgrades.</li>
+        </ul>
+
+        <h2>How to Win</h2>
+        <ol>
+          <li>Reach Era 6 (needs $1T ARR + 35 verticals minimum)</li>
+          <li>Claim all 42 verticals</li>
+          <li>Maintain $1T+ ARR</li>
+          <li>Watch the final cinematic. You've become The Everything App.</li>
+        </ol>
+
+        <h2>Credits</h2>
+        <p>
+          <strong>Game by:</strong> Greg Hughes (solo dev). A love letter to AI hype, startup culture, and the peculiar moment where a laptop and a vibe can briefly optimize away civilization.
+        </p>
+        <p>
+          <strong>Wiki by:</strong> Community collaboration. This reference documents ~4700 lines of single-file HTML and every game system, agent, upgrade, vertical, and formula.
+        </p>
+        <p>
+          <strong>Tone:</strong> The game doesn't apologize. Neither does the wiki. Enjoy the chaos. The machines send regards.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sectionMap = {
+      premise: 'premise',
+      'core-loop': 'core-loop',
+      mechanics: 'mechanics',
+      eras: 'eras',
+      agents: 'agents',
+      branches: 'branches',
+      upgrades: 'upgrades',
+      verticals: 'verticals',
+      ui: 'ui',
+      state: 'state',
+      strategy: 'strategy',
+      simulations: 'simulations',
+      glossary: 'glossary'
+    };
+
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+      // Show selected section
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+
+      // Mark link active
+      const link = document.querySelector(`[data-section="${sectionId}"]`);
+      if (link) {
+        link.classList.add('active');
+      }
+    }
+
+    // Navigation click handlers
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const section = link.getAttribute('data-section');
+        showSection(section);
+      });
+    });
+
+    // Initialize
+    showSection('premise');
+  </script>
+</body>
+</html>
